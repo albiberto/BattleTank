@@ -10,6 +10,8 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BattleTank.ApiService", "sr
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BattleTank.Web", "src\BattleTank.Web\BattleTank.Web.csproj", "{932E1D31-DE16-4207-9576-442E2993F02C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BattleTank.Worker", "src\BattleTank.Worker\BattleTank.Worker.csproj", "{2D96F4E2-DFA5-45D6-964E-58FB6B057542}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -32,6 +34,10 @@ Global
 		{932E1D31-DE16-4207-9576-442E2993F02C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{932E1D31-DE16-4207-9576-442E2993F02C}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{932E1D31-DE16-4207-9576-442E2993F02C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2D96F4E2-DFA5-45D6-964E-58FB6B057542}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2D96F4E2-DFA5-45D6-964E-58FB6B057542}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2D96F4E2-DFA5-45D6-964E-58FB6B057542}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2D96F4E2-DFA5-45D6-964E-58FB6B057542}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
