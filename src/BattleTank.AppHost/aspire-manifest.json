@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json.schemastore.org/aspire-8.0.json",
+  "resources": {
+    "cosmos": {
+      "type": "azure.bicep.v0",
+      "connectionString": "{cosmos.outputs.connectionString}",
+      "path": "cosmos.module.bicep"
+    },
+    "battle-tank": {
+      "type": "value.v0",
+      "connectionString": "AccountEndpoint={cosmos.outputs.connectionString};Database=battle-tank"
+    },
+    "Players": {
+      "type": "value.v0",
+      "connectionString": "AccountEndpoint={cosmos.outputs.connectionString};Database=battle-tank;Container=Players"
+    },
+    "Replays": {
+      "type": "value.v0",
+      "connectionString": "AccountEndpoint={cosmos.outputs.connectionString};Database=battle-tank;Container=Replays"
+    },
+    "AppInsights": {
+      "type": "azure.bicep.v0",
+      "connectionString": "{AppInsights.outputs.appInsightsConnectionString}",
+      "path": "AppInsights.module.bicep"
+    },
+    "odata": {
+      "type": "project.v0",
+      "path": "../BattleTank.OData/BattleTank.OData.csproj",
+      "env": {
+        "OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EXCEPTION_LOG_ATTRIBUTES": "true",
+        "OTEL_DOTNET_EXPERIMENTAL_OTLP_EMIT_EVENT_LOG_ATTRIBUTES": "true",
+        "OTEL_DOTNET_EXPERIMENTAL_OTLP_RETRY": "in_memory",
+        "ASPNETCORE_FORWARDEDHEADERS_ENABLED": "true",
+        "HTTP_PORTS": "{odata.bindings.http.targetPort}",
+        "ConnectionStrings__Players": "{Players.connectionString}",
+        "ConnectionStrings__Replays": "{Replays.connectionString}",
+        "APPLICATIONINSIGHTS_CONNECTION_STRING": "{AppInsights.connectionString}"
+      },
+      "bindings": {
+        "http": {
+          "scheme": "http",
+          "protocol": "tcp",
+          "transport": "http"
+        },
+        "https": {
+          "scheme": "https",
+          "protocol": "tcp",
+          "transport": "http"
+        }
+      }
+    },
+    "cosmos-roles": {
+      "type": "azure.bicep.v0",
+      "path": "cosmos-roles.module.bicep",
+      "params": {
+        "cosmos_outputs_name": "{cosmos.outputs.name}",
+        "principalId": ""
+      }
+    }
+  }
+}

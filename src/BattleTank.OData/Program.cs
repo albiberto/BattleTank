@@ -1,15 +1,22 @@
+using BattleTank.Domain;
 using BattleTank.OData;
 using Microsoft.AspNetCore.OData;
 using BattleTank.ServiceDefaults;
+using Microsoft.OData.Edm;
+using Microsoft.OData.ModelBuilder;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.AddServiceDefaults();
-builder.AddCosmosDbContext<BattleTankContext>("battle-tank");
+builder.AddCosmosDbContext<BattleTankContext>("cosmos", "battle-tank");
 
 builder.Services
     .AddControllers()
-    .AddOData(options => options.Select().Filter().OrderBy().Expand().Count().SetMaxTop(100));
+    .AddOData(options =>
+    {
+        options.AddRouteComponents("odata", GetEdmModel());
+        options.Select().Filter().OrderBy().Expand().Count().SetMaxTop(100);
+    });
 
 var app = builder.Build();
 
@@ -28,3 +35,13 @@ using (var scope = app.Services.CreateScope())
 }
 
 app.Run();
+return;
+
+static IEdmModel GetEdmModel()
+{
+    ODataConventionModelBuilder builder = new();
+    
+    builder.EntitySet<Player>("Players");
+    
+    return builder.GetEdmModel();
+}
