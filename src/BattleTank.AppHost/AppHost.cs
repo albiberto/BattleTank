@@ -1,30 +1,40 @@
 var builder = DistributedApplication.CreateBuilder(args);
 
-var cosmosSql = builder
-    .AddAzureCosmosDB("cosmos-sql")
-    .RunAsEmulator();
+var cosmos = builder.AddAzureCosmosDB("cosmos");
 
-var cosmosMongo = builder
-    .AddAzureCosmosDB("cosmos-mongo")
-    .RunAsEmulator();
+var database = cosmos.AddCosmosDatabase("battle-tank");
 
-var apiService = builder
-    .AddProject<Projects.BattleTank_ApiService>("apiservice")
-    .WithReference(cosmosSql)
-    .WithReference(cosmosMongo)
+var players = database.AddContainer("Players", "/Id");
+var replays = database.AddContainer("Replays", "/Id");
+
+if (!builder.ExecutionContext.IsPublishMode) cosmos.RunAsEmulator();
+
+var insights = builder.ExecutionContext.IsPublishMode
+    ? builder.AddAzureApplicationInsights("AppInsights")
+    : builder.AddConnectionString("AppInsights", "APPLICATIONINSIGHTS_CONNECTION_STRING");
+
+var odata = builder
+    .AddProject<Projects.BattleTank_OData>("odata")
+    .WithReference(players)
+    .WithReference(replays)
+    .WithReference(insights)
+    .WaitFor(cosmos)
     .WithHttpHealthCheck("/health");
 
-var worker = builder
+_ = builder
     .AddProject<Projects.BattleTank_Worker>("worker")
-    .WithReference(cosmosSql)
-    .WithReference(cosmosMongo)
-    .WithReference(apiService);
+    .WithReference(players)
+    .WithReference(replays)
+    .WithReference(insights)
+    .WaitFor(cosmos)
+    .WithHttpHealthCheck("/health");
 
 builder
-    .AddProject<Projects.BattleTank_Web>("webfrontend")
+    .AddProject<Projects.BattleTank_Web>("frontend")
     .WithExternalHttpEndpoints()
-    .WithHttpHealthCheck("/health")
-    .WithReference(apiService)
-    .WaitFor(apiService);
+    .WithReference(odata)
+    .WithReference(insights)
+    .WaitFor(odata)
+    .WithHttpHealthCheck("/health");
 
 builder.Build().Run();

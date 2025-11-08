@@ -6,7 +6,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BattleTank.AppHost", "src\B
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BattleTank.ServiceDefaults", "src\BattleTank.ServiceDefaults\BattleTank.ServiceDefaults.csproj", "{9762C828-5187-46FF-A13C-D4BA01E688CF}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BattleTank.ApiService", "src\BattleTank.ApiService\BattleTank.ApiService.csproj", "{73FE5CCD-E64E-4AC2-A101-7C6743EE0AD0}"
+Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BattleTank.OData", "src\BattleTank.OData\BattleTank.OData.csproj", "{73FE5CCD-E64E-4AC2-A101-7C6743EE0AD0}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "BattleTank.Web", "src\BattleTank.Web\BattleTank.Web.csproj", "{932E1D31-DE16-4207-9576-442E2993F02C}"
 EndProject
